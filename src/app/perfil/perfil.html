@@ -1,0 +1,25 @@
+<section>
+  @if (mensagemPerfil) {
+    <p class="erro" role="alert">{{ mensagemPerfil }}</p>
+  } @else {
+    <h2>Olá, {{ nome }}!</h2>
+  }
+
+  <div class="cep-card">
+    <label for="cep">CEP</label>
+    <input id="cep" name="cep" type="text" [(ngModel)]="cep" maxlength="9">
+    <button type="button" (click)="buscarCep()">Buscar CEP</button>
+
+    @if (mensagemCep) {
+      <p class="erro">{{ mensagemCep }}</p>
+    }
+
+    @if (endereco) {
+      <address>
+        {{ endereco.logradouro }}<br>
+        {{ endereco.bairro }} - {{ endereco.localidade }}/{{ endereco.uf }}<br>
+        CEP: {{ endereco.cep }}
+      </address>
+    }
+  </div>
+</section>

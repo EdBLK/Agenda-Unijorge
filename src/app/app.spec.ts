@@ -2,11 +2,13 @@ import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { routes } from './app.routes';
 import { CadastroEvento } from './pages/cadastro-evento/cadastro-evento';
+import { provideRouter } from '@angular/router';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideRouter(routes)],
     }).compileComponents();
   });
 
@@ -31,5 +33,12 @@ describe('App', () => {
     expect(wildcardIndex).toBeGreaterThan(-1);
     expect(eventoIndex).toBeLessThan(wildcardIndex);
     expect(routes[eventoIndex].component).toBe(CadastroEvento);
+  });
+
+  it('should protect the profile route with the authentication guard', () => {
+    const profileRoute = routes.find((route) => route.path === 'perfil');
+
+    expect(profileRoute?.canActivate).toBeDefined();
+    expect(profileRoute?.canActivate?.length).toBeGreaterThan(0);
   });
 });
